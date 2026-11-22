@@ -10,7 +10,7 @@ namespace MaffiottoOOPeRegex
     {
         private string autore;
 
-        public Libro(string titolo, string codice, string autore) : base(titolo, codice)
+        public Libro(string titolo, string autore) : base(titolo)
         {
             this.Autore = autore;
         }

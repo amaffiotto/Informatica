@@ -10,15 +10,15 @@ namespace MaffiottoOOPeRegex
     {
         private double durata;
 
-        public DVD(string titolo, string codice, double dur) : base(titolo, codice)
+        public DVD(string titolo, double dur) : base(titolo)
         {
-            this.Durata = dur;
+            this.DurataMinuti = dur;
         }
 
         public override string Descrivi()
         {
             return $"{base.Descrivi()}; Durata: {this.durata} minuti";
         }
-        public double Durata { get => durata; set => durata = value; }
+        public double DurataMinuti { get => durata; set => durata = value; }
     }
 }

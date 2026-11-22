@@ -10,7 +10,7 @@ namespace MaffiottoOOPeRegex
     {
         private uint numeroEdizione;
 
-        public Rivista(string titolo, string codice, uint nEdizione) : base(titolo, codice)
+        public Rivista(string titolo, uint nEdizione) : base(titolo)
         {
             this.NumeroEdizione = nEdizione;
         }
