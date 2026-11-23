@@ -1,0 +1,16 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace _01_InterfacePagamenti
+{
+    internal class PayPal : IPagamento
+    {
+        public void EffettuaPagamento(decimal importo)
+        {
+            Console.WriteLine("Pagamento effetuato tramite PayPal di €" + importo);
+        }
+    }
+}
