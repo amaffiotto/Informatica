@@ -1,12 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
 namespace MaffiottoAbbigliamento
 {
-    internal class clsMaglie : clsIndumento
+    public class clsMaglie : clsIndumento
     {
         private string tipo;
         private string taglia; // XS/S/M/L/XL/XXL/XXXL
@@ -36,6 +37,26 @@ namespace MaffiottoAbbigliamento
         public override string IndToString()
         {
             return $"{base.IndToString()};{Tipo};{Taglia};{Manica};{Apertura}";
+        }
+
+        public static List<clsMaglie> CaricaDaFile(string path)
+        {
+            List<clsMaglie> lista = new List<clsMaglie>();
+            if (!File.Exists(path)) return lista;
+            using (StreamReader sr = new StreamReader(path, Encoding.UTF8))
+            {
+                string riga;
+                while ((riga = sr.ReadLine()) != null)
+                {
+                    if (string.IsNullOrWhiteSpace(riga)) continue;
+                    string[] campi = riga.Split(';');
+                    if (campi.Length == 9)
+                    {
+                        lista.Add(new clsMaglie(campi[0], Convert.ToDouble(campi[1]), campi[2], campi[3], campi[4], campi[5], campi[6], campi[7], campi[8]));
+                    }
+                }
+            }
+            return lista;
         }
     }
 }

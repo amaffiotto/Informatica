@@ -1,9 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Xml.Serialization;
 
 namespace MaffiottoAbbigliamento
 {
@@ -28,7 +30,7 @@ namespace MaffiottoAbbigliamento
             Marca = m;
             Prezzo = p;
             Colore = c;
-            Materiale = m;
+            Materiale = mat;
             Genere = g;
         }
 
@@ -43,9 +45,30 @@ namespace MaffiottoAbbigliamento
             return $"{Marca};{Prezzo};{Colore};{Materiale};{Genere}";
         }
 
-        public void LoadToDGV(ref DataGridView dgv, List<clsIndumento> lista)
+        public static void LoadToDGV(ref DataGridView dgv, object lista)
         {
+            dgv.DataSource = null;
             dgv.DataSource = lista;
+        }
+
+        public static void SalvaSuFile<T>(string path, List<T> lista) where T : clsIndumento
+        {
+            using (StreamWriter sw = new StreamWriter(path, false, Encoding.UTF8))
+            {
+                foreach (T item in lista)
+                {
+                    sw.WriteLine(item.IndToString());
+                }
+            }
+        }
+
+        public static void EsportaXml<T>(string path, List<T> lista) where T : clsIndumento
+        {
+            XmlSerializer serializer = new XmlSerializer(typeof(List<T>));
+            using (StreamWriter sw = new StreamWriter(path, false, Encoding.UTF8))
+            {
+                serializer.Serialize(sw, lista);
+            }
         }
     }
 }

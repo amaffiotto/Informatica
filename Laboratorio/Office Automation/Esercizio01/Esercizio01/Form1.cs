@@ -56,5 +56,31 @@ namespace Esercizio01
                 }
             }
         }
+
+        private void btnCreaImg_Click(object sender, EventArgs e)
+        {
+            string nomeImg = "golang.jpg";
+            using (DocX document = DocX.Create(nomeWord))
+            {
+                document.InsertParagraph("Esempio Documento con Immagine")
+                    .FontSize(20)
+                    .Bold()
+                    .Color(Xceed.Drawing.Color.Blue)
+                    .Alignment = Alignment.center;
+
+                // Gestione Immagine
+                var img = document.AddImage(nomeImg);
+                Picture pic = img.CreatePicture();
+                pic.Width = 200;
+                pic.Height = 100;
+                var p = document.InsertParagraph("Immagine caricata");
+                p.AppendPicture(pic);
+                p.Alignment = Alignment.center;
+
+                document.Save(); Process.Start(nomeWord);
+
+
+            }
+        }
     }
 }

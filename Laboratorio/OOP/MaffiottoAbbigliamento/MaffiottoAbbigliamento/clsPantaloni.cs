@@ -1,19 +1,21 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
 namespace MaffiottoAbbigliamento
 {
-    internal class clsPantaloni : clsIndumento
+    public class clsPantaloni : clsIndumento
     {
         private string tipo; // JEANS, felpati, leggings, classici
         private uint taglia; // 44, 46, 48, 50, 52, 54, 56, 58, 60
         private string lunghezza; // lunghi, corti, pinocchietti
         private string vestibilità; // slim skinny
 
-        clsPantaloni() : base()
+        public clsPantaloni() : base()
         {
             Tipo = "";
             Taglia = 0;
@@ -36,6 +38,26 @@ namespace MaffiottoAbbigliamento
         public override string IndToString()
         {
             return $"{base.IndToString()};{Tipo};{Taglia};{Lunghezza};{Vestibilità}";
+        }
+
+        public static List<clsPantaloni> CaricaDaFile(string path)
+        {
+            List<clsPantaloni> lista = new List<clsPantaloni>();
+            if (!File.Exists(path)) return lista;
+            using (StreamReader sr = new StreamReader(path, Encoding.UTF8))
+            {
+                string riga;
+                while ((riga = sr.ReadLine()) != null)
+                {
+                    if (string.IsNullOrWhiteSpace(riga)) continue;
+                    string[] campi = riga.Split(';');
+                    if (campi.Length == 9)
+                    {
+                        lista.Add(new clsPantaloni(campi[0], Convert.ToDouble(campi[1]), campi[2], campi[3], campi[4], campi[5], Convert.ToUInt32(campi[6]), campi[7], campi[8]));
+                    }
+                }
+            }
+            return lista;
         }
     }
 }
