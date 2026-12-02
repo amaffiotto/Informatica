@@ -4,6 +4,8 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
+using System.Xml.Serialization;
 
 namespace MaffiottoAbbigliamento
 {
@@ -35,24 +37,61 @@ namespace MaffiottoAbbigliamento
             return $"{base.IndToString()};{Tipologia};{Taglia};{Stagione}";
         }
 
+        public static void LoadToDGV(ref DataGridView dgv, List<clsBorse> lista)
+        {
+            dgv.DataSource = null;
+            dgv.DataSource = lista;
+        }
+
+        public static void SalvaSuFile(string path, List<clsBorse> lista)
+        {
+            using (StreamWriter sw = new StreamWriter(path))
+            {
+                foreach (clsBorse b in lista)
+                {
+                    sw.WriteLine(b.IndToString());
+                }
+            }
+        }
+
         public static List<clsBorse> CaricaDaFile(string path)
         {
             List<clsBorse> lista = new List<clsBorse>();
-            if (!File.Exists(path)) return lista;
-            using (StreamReader sr = new StreamReader(path, Encoding.UTF8))
+            if (File.Exists(path))
             {
-                string riga;
-                while ((riga = sr.ReadLine()) != null)
+                using (StreamReader sr = new StreamReader(path))
                 {
-                    if (string.IsNullOrWhiteSpace(riga)) continue;
-                    string[] campi = riga.Split(';');
-                    if (campi.Length == 8)
+                    while (!sr.EndOfStream)
                     {
-                        lista.Add(new clsBorse(campi[0], Convert.ToDouble(campi[1]), campi[2], campi[3], campi[4], campi[5], campi[6], campi[7]));
+                        string riga = sr.ReadLine();
+                        string[] dati = riga.Split(';');
+                        if (dati.Length == 8)
+                        {
+                            clsBorse b = new clsBorse(
+                                dati[0],
+                                Convert.ToDouble(dati[1]),
+                                dati[2],
+                                dati[3],
+                                dati[4],
+                                dati[5],
+                                dati[6],
+                                dati[7]
+                            );
+                            lista.Add(b);
+                        }
                     }
                 }
             }
             return lista;
+        }
+
+        public static void EsportaXml(string path, List<clsBorse> lista)
+        {
+            XmlSerializer ser = new XmlSerializer(typeof(List<clsBorse>));
+            using (StreamWriter sw = new StreamWriter(path))
+            {
+                ser.Serialize(sw, lista);
+            }
         }
     }
 }

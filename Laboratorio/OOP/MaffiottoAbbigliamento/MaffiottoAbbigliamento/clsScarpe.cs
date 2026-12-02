@@ -4,6 +4,8 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
+using System.Xml.Serialization;
 
 namespace MaffiottoAbbigliamento
 {
@@ -39,24 +41,62 @@ namespace MaffiottoAbbigliamento
             return $"{base.IndToString()};{Tipologia};{Taglia};{Apertura};{Suola}";
         }
 
+        public static void LoadToDGV(ref DataGridView dgv, List<clsScarpe> lista)
+        {
+            dgv.DataSource = null;
+            dgv.DataSource = lista;
+        }
+
+        public static void SalvaSuFile(string path, List<clsScarpe> lista)
+        {
+            using (StreamWriter sw = new StreamWriter(path))
+            {
+                foreach (clsScarpe s in lista)
+                {
+                    sw.WriteLine(s.IndToString());
+                }
+            }
+        }
+
         public static List<clsScarpe> CaricaDaFile(string path)
         {
             List<clsScarpe> lista = new List<clsScarpe>();
-            if (!File.Exists(path)) return lista;
-            using (StreamReader sr = new StreamReader(path, Encoding.UTF8))
+            if (File.Exists(path))
             {
-                string riga;
-                while ((riga = sr.ReadLine()) != null)
+                using (StreamReader sr = new StreamReader(path))
                 {
-                    if (string.IsNullOrWhiteSpace(riga)) continue;
-                    string[] campi = riga.Split(';');
-                    if (campi.Length == 9)
+                    while (!sr.EndOfStream)
                     {
-                        lista.Add(new clsScarpe(campi[0], Convert.ToDouble(campi[1]), campi[2], campi[3], campi[4], campi[5], Convert.ToUInt32(campi[6]), campi[7], campi[8]));
+                        string riga = sr.ReadLine();
+                        string[] dati = riga.Split(';');
+                        if (dati.Length == 9)
+                        {
+                            clsScarpe s = new clsScarpe(
+                                dati[0],
+                                Convert.ToDouble(dati[1]),
+                                dati[2],
+                                dati[3],
+                                dati[4],
+                                dati[5],
+                                Convert.ToUInt32(dati[6]),
+                                dati[7],
+                                dati[8]
+                            );
+                            lista.Add(s);
+                        }
                     }
                 }
             }
             return lista;
+        }
+
+        public static void EsportaXml(string path, List<clsScarpe> lista)
+        {
+            XmlSerializer ser = new XmlSerializer(typeof(List<clsScarpe>));
+            using (StreamWriter sw = new StreamWriter(path))
+            {
+                ser.Serialize(sw, lista);
+            }
         }
     }
 }

@@ -4,6 +4,8 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
+using System.Xml.Serialization;
 
 namespace MaffiottoAbbigliamento
 {
@@ -35,24 +37,61 @@ namespace MaffiottoAbbigliamento
             return $"{base.IndToString()};{Tipologia};{Taglia};{Stagione}";
         }
 
+        public static void LoadToDGV(ref DataGridView dgv, List<clsGiacche> lista)
+        {
+            dgv.DataSource = null;
+            dgv.DataSource = lista;
+        }
+
+        public static void SalvaSuFile(string path, List<clsGiacche> lista)
+        {
+            using (StreamWriter sw = new StreamWriter(path))
+            {
+                foreach (clsGiacche g in lista)
+                {
+                    sw.WriteLine(g.IndToString());
+                }
+            }
+        }
+
         public static List<clsGiacche> CaricaDaFile(string path)
         {
             List<clsGiacche> lista = new List<clsGiacche>();
-            if (!File.Exists(path)) return lista;
-            using (StreamReader sr = new StreamReader(path, Encoding.UTF8))
+            if (File.Exists(path))
             {
-                string riga;
-                while ((riga = sr.ReadLine()) != null)
+                using (StreamReader sr = new StreamReader(path))
                 {
-                    if (string.IsNullOrWhiteSpace(riga)) continue;
-                    string[] campi = riga.Split(';');
-                    if (campi.Length == 8)
+                    while (!sr.EndOfStream)
                     {
-                        lista.Add(new clsGiacche(campi[0], Convert.ToDouble(campi[1]), campi[2], campi[3], campi[4], campi[5], campi[6], campi[7]));
+                        string riga = sr.ReadLine();
+                        string[] dati = riga.Split(';');
+                        if (dati.Length == 8)
+                        {
+                            clsGiacche g = new clsGiacche(
+                                dati[0],
+                                Convert.ToDouble(dati[1]),
+                                dati[2],
+                                dati[3],
+                                dati[4],
+                                dati[5],
+                                dati[6],
+                                dati[7]
+                            );
+                            lista.Add(g);
+                        }
                     }
                 }
             }
             return lista;
+        }
+
+        public static void EsportaXml(string path, List<clsGiacche> lista)
+        {
+            XmlSerializer ser = new XmlSerializer(typeof(List<clsGiacche>));
+            using (StreamWriter sw = new StreamWriter(path))
+            {
+                ser.Serialize(sw, lista);
+            }
         }
     }
 }
