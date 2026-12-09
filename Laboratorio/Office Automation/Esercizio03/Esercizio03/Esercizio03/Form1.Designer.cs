@@ -35,12 +35,12 @@
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.chartStudenti = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
+            this.chk3D = new System.Windows.Forms.CheckBox();
             this.btnDoppio = new System.Windows.Forms.Button();
             this.btnTorta = new System.Windows.Forms.Button();
             this.btnBarre = new System.Windows.Forms.Button();
             this.cmbTorta = new System.Windows.Forms.ComboBox();
             this.cmbBarre = new System.Windows.Forms.ComboBox();
-            this.chk3D = new System.Windows.Forms.CheckBox();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.chartStudenti)).BeginInit();
             this.groupBox2.SuspendLayout();
@@ -91,6 +91,16 @@
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Opzioni Grafico";
             // 
+            // chk3D
+            // 
+            this.chk3D.AutoSize = true;
+            this.chk3D.Location = new System.Drawing.Point(823, 36);
+            this.chk3D.Name = "chk3D";
+            this.chk3D.Size = new System.Drawing.Size(56, 24);
+            this.chk3D.TabIndex = 5;
+            this.chk3D.Text = "3D";
+            this.chk3D.UseVisualStyleBackColor = true;
+            // 
             // btnDoppio
             // 
             this.btnDoppio.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -101,6 +111,7 @@
             this.btnDoppio.TabIndex = 4;
             this.btnDoppio.Text = "Grafico DOPPIO";
             this.btnDoppio.UseVisualStyleBackColor = true;
+            this.btnDoppio.Click += new System.EventHandler(this.btnDoppio_Click);
             // 
             // btnTorta
             // 
@@ -145,16 +156,6 @@
             this.cmbBarre.Name = "cmbBarre";
             this.cmbBarre.Size = new System.Drawing.Size(211, 28);
             this.cmbBarre.TabIndex = 0;
-            // 
-            // chk3D
-            // 
-            this.chk3D.AutoSize = true;
-            this.chk3D.Location = new System.Drawing.Point(823, 36);
-            this.chk3D.Name = "chk3D";
-            this.chk3D.Size = new System.Drawing.Size(56, 24);
-            this.chk3D.TabIndex = 5;
-            this.chk3D.Text = "3D";
-            this.chk3D.UseVisualStyleBackColor = true;
             // 
             // Form1
             // 

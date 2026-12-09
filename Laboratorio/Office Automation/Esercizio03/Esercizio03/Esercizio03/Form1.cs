@@ -14,6 +14,7 @@ namespace Esercizio03
     public partial class Form1 : Form
     {
         ChartArea chartarea1 = new ChartArea();
+        ChartArea chartarea2 = new ChartArea();
         public Form1()
         {
             InitializeComponent();
@@ -32,7 +33,7 @@ namespace Esercizio03
             cmbTorta.Items.Add("Torta");
             cmbTorta.Items.Add("Priamide");
             cmbTorta.Items.Add("Imbuto");
-            cmbBarre.SelectedIndex = 0;
+            cmbTorta.SelectedIndex = 0;
 
 
             InitializeCollections();
@@ -127,15 +128,6 @@ namespace Esercizio03
             chartStudenti.ChartAreas[0].AxisX.Title = "Scuole";
             chartStudenti.ChartAreas[0].AxisX.Title = "Studenti";
         }
-        // ==============================================================================================================
-        private void InitializeCollections()
-        {
-            chartStudenti.ChartAreas.Clear();
-            chartStudenti.Legends.Clear();
-            chartStudenti.Titles.Clear();
-            chartStudenti.Series.Clear();
-        }
-
         private void btnTorta_Click(object sender, EventArgs e)
         {
             InitializeCollections();
@@ -186,5 +178,82 @@ namespace Esercizio03
                     break;
             }
         }
+        private void btnDoppio_Click(object sender, EventArgs e)
+        {
+            //Inizializzo il grafico
+            InitializeCollections();
+
+            // Aggiungo le chartarea
+            chartStudenti.ChartAreas.Add(chartarea1);
+            chartStudenti.ChartAreas.Add(chartarea2);
+
+            // Assegno i nomi
+            chartStudenti.ChartAreas[0].Name = "Grafico1";
+            chartStudenti.ChartAreas[1].Name = "Grafico2";
+
+            // Definisco la posizione del grafico1
+            chartStudenti.ChartAreas[0].Position.X = 0;
+            chartStudenti.ChartAreas[0].Position.Y = 0;
+            chartStudenti.ChartAreas[0].Position.Height = 100;
+            chartStudenti.ChartAreas[0].Position.Width = 50;
+
+            // Definisco la posizione del grafico2
+            chartStudenti.ChartAreas[1].Position.X = 60;
+            chartStudenti.ChartAreas[1].Position.Y = 0;
+            chartStudenti.ChartAreas[1].Position.Height = 100;
+            chartStudenti.ChartAreas[1].Position.Width = 50;
+
+            // Definisco le serie
+            Series Promossi2024 = new Series();
+            Promossi2024.Name = "Promossi2024";
+            Series Promossi2025 = new Series();
+            Promossi2025.Name = "Promossi2025";
+            Series Promossi2026 = new Series();
+            Promossi2026.Name = "Promossi2026";
+
+            // Assrgno le serie alle chartarea
+            Promossi2024.ChartArea = "Grafico1";
+            Promossi2025.ChartArea = "Grafico1";
+            Promossi2026.ChartArea = "Grafico2";
+
+            // Aggiungo le serie al grafico
+            chartStudenti.Series.Add(Promossi2024);
+            chartStudenti.Series.Add(Promossi2025);
+            chartStudenti.Series.Add(Promossi2026);
+
+            // Aggiungo i valori
+            Promossi2024.Points.Add(34);
+            Promossi2024.Points.Add(87);
+            Promossi2024.Points.Add(12);
+            Promossi2024.Points.Add(50);
+            Promossi2024.Points.Add(29);
+
+            Promossi2025.Points.Add(23);
+            Promossi2025.Points.Add(71);
+            Promossi2025.Points.Add(18);
+            Promossi2025.Points.Add(39);
+            Promossi2025.Points.Add(45);
+
+            Promossi2026.Points.Add(23);
+            Promossi2026.Points.Add(17);
+            Promossi2026.Points.Add(38);
+            Promossi2026.Points.Add(22);
+
+            // Definisco i tipi di grafico
+            chartStudenti.Series["Promossi2024"].ChartType = SeriesChartType.Column;
+            chartStudenti.Series["Promossi2025"].ChartType = SeriesChartType.Column;
+            chartStudenti.Series["Promossi2026"].ChartType = SeriesChartType.Pie;
+        }
+
+        // ==============================================================================================================
+        private void InitializeCollections()
+        {
+            chartStudenti.ChartAreas.Clear();
+            chartStudenti.Legends.Clear();
+            chartStudenti.Titles.Clear();
+            chartStudenti.Series.Clear();
+        }
+
+
     }
 }
