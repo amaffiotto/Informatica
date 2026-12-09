@@ -35,6 +35,8 @@ namespace Esercizio03
             cmbTorta.Items.Add("Imbuto");
             cmbTorta.SelectedIndex = 0;
 
+            btnEsporta.Enabled = false;
+
 
             InitializeCollections();
 
@@ -127,6 +129,8 @@ namespace Esercizio03
 
             chartStudenti.ChartAreas[0].AxisX.Title = "Scuole";
             chartStudenti.ChartAreas[0].AxisX.Title = "Studenti";
+            btnEsporta.Enabled = true;
+
         }
         private void btnTorta_Click(object sender, EventArgs e)
         {
@@ -177,6 +181,8 @@ namespace Esercizio03
                     chartStudenti.Series[0].ChartType = SeriesChartType.Funnel;
                     break;
             }
+            btnEsporta.Enabled = true;
+
         }
         private void btnDoppio_Click(object sender, EventArgs e)
         {
@@ -243,6 +249,39 @@ namespace Esercizio03
             chartStudenti.Series["Promossi2024"].ChartType = SeriesChartType.Column;
             chartStudenti.Series["Promossi2025"].ChartType = SeriesChartType.Column;
             chartStudenti.Series["Promossi2026"].ChartType = SeriesChartType.Pie;
+
+            btnEsporta.Enabled = true;
+
+        }
+        private void btnEsporta_Click(object sender, EventArgs e)
+        {
+            SaveFileDialog saveFile = new SaveFileDialog();
+
+            // Imposto i filtri per il salvataggio
+            saveFile.Filter = "JPEG (*.jpg) |*.jpg|PNG (*.png) |*.png|Bitmap (*.bmp)|*.bmp";
+            saveFile.FilterIndex = 1;
+
+            saveFile.RestoreDirectory = true;
+            saveFile.InitialDirectory = Application.StartupPath;
+
+            if(saveFile.ShowDialog() == DialogResult.OK)
+            {
+                ChartImageFormat formatIMG = new ChartImageFormat();
+                if (saveFile.FileName.EndsWith("jpg"))
+                {
+                    formatIMG = ChartImageFormat.Jpeg;
+                }
+                else if (saveFile.FileName.EndsWith("png"))
+                {
+                    formatIMG = ChartImageFormat.Png;
+                }else if (saveFile.FileName.EndsWith("bmp"))
+                {
+                    formatIMG = ChartImageFormat.Bmp;
+                }
+
+                // Salvo il file
+                chartStudenti.SaveImage(saveFile.FileName, formatIMG);
+            }
         }
 
         // ==============================================================================================================
@@ -253,7 +292,6 @@ namespace Esercizio03
             chartStudenti.Titles.Clear();
             chartStudenti.Series.Clear();
         }
-
 
     }
 }

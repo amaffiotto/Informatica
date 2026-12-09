@@ -35,6 +35,7 @@
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.chartStudenti = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
+            this.btnEsporta = new System.Windows.Forms.Button();
             this.chk3D = new System.Windows.Forms.CheckBox();
             this.btnDoppio = new System.Windows.Forms.Button();
             this.btnTorta = new System.Windows.Forms.Button();
@@ -49,11 +50,9 @@
             // groupBox1
             // 
             this.groupBox1.Controls.Add(this.chartStudenti);
-            this.groupBox1.Location = new System.Drawing.Point(18, 18);
-            this.groupBox1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.groupBox1.Location = new System.Drawing.Point(12, 12);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Padding = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.groupBox1.Size = new System.Drawing.Size(1089, 566);
+            this.groupBox1.Size = new System.Drawing.Size(858, 368);
             this.groupBox1.TabIndex = 0;
             this.groupBox1.TabStop = false;
             // 
@@ -63,40 +62,50 @@
             this.chartStudenti.ChartAreas.Add(chartArea1);
             legend1.Name = "Legend1";
             this.chartStudenti.Legends.Add(legend1);
-            this.chartStudenti.Location = new System.Drawing.Point(26, 29);
-            this.chartStudenti.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.chartStudenti.Location = new System.Drawing.Point(17, 19);
             this.chartStudenti.Name = "chartStudenti";
             series1.ChartArea = "ChartArea1";
             series1.Legend = "Legend1";
             series1.Name = "Series1";
             this.chartStudenti.Series.Add(series1);
-            this.chartStudenti.Size = new System.Drawing.Size(1041, 526);
+            this.chartStudenti.Size = new System.Drawing.Size(841, 342);
             this.chartStudenti.TabIndex = 0;
             this.chartStudenti.Text = "chart1";
             // 
             // groupBox2
             // 
+            this.groupBox2.Controls.Add(this.btnEsporta);
             this.groupBox2.Controls.Add(this.chk3D);
             this.groupBox2.Controls.Add(this.btnDoppio);
             this.groupBox2.Controls.Add(this.btnTorta);
             this.groupBox2.Controls.Add(this.btnBarre);
             this.groupBox2.Controls.Add(this.cmbTorta);
             this.groupBox2.Controls.Add(this.cmbBarre);
-            this.groupBox2.Location = new System.Drawing.Point(18, 583);
-            this.groupBox2.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.groupBox2.Location = new System.Drawing.Point(12, 379);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Padding = new System.Windows.Forms.Padding(4, 5, 4, 5);
-            this.groupBox2.Size = new System.Drawing.Size(1089, 95);
+            this.groupBox2.Size = new System.Drawing.Size(858, 62);
             this.groupBox2.TabIndex = 1;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Opzioni Grafico";
             // 
+            // btnEsporta
+            // 
+            this.btnEsporta.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnEsporta.Location = new System.Drawing.Point(730, 19);
+            this.btnEsporta.Name = "btnEsporta";
+            this.btnEsporta.Size = new System.Drawing.Size(115, 23);
+            this.btnEsporta.TabIndex = 6;
+            this.btnEsporta.Text = "Esporta";
+            this.btnEsporta.UseVisualStyleBackColor = true;
+            this.btnEsporta.Click += new System.EventHandler(this.btnEsporta_Click);
+            // 
             // chk3D
             // 
             this.chk3D.AutoSize = true;
-            this.chk3D.Location = new System.Drawing.Point(823, 36);
+            this.chk3D.Location = new System.Drawing.Point(549, 23);
+            this.chk3D.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.chk3D.Name = "chk3D";
-            this.chk3D.Size = new System.Drawing.Size(56, 24);
+            this.chk3D.Size = new System.Drawing.Size(40, 17);
             this.chk3D.TabIndex = 5;
             this.chk3D.Text = "3D";
             this.chk3D.UseVisualStyleBackColor = true;
@@ -104,10 +113,9 @@
             // btnDoppio
             // 
             this.btnDoppio.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnDoppio.Location = new System.Drawing.Point(895, 29);
-            this.btnDoppio.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.btnDoppio.Location = new System.Drawing.Point(597, 19);
             this.btnDoppio.Name = "btnDoppio";
-            this.btnDoppio.Size = new System.Drawing.Size(172, 36);
+            this.btnDoppio.Size = new System.Drawing.Size(115, 23);
             this.btnDoppio.TabIndex = 4;
             this.btnDoppio.Text = "Grafico DOPPIO";
             this.btnDoppio.UseVisualStyleBackColor = true;
@@ -116,10 +124,9 @@
             // btnTorta
             // 
             this.btnTorta.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnTorta.Location = new System.Drawing.Point(629, 30);
-            this.btnTorta.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.btnTorta.Location = new System.Drawing.Point(419, 20);
             this.btnTorta.Name = "btnTorta";
-            this.btnTorta.Size = new System.Drawing.Size(178, 35);
+            this.btnTorta.Size = new System.Drawing.Size(119, 23);
             this.btnTorta.TabIndex = 3;
             this.btnTorta.Text = "Grafico a TORTA";
             this.btnTorta.UseVisualStyleBackColor = true;
@@ -128,10 +135,9 @@
             // btnBarre
             // 
             this.btnBarre.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnBarre.Location = new System.Drawing.Point(248, 32);
-            this.btnBarre.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.btnBarre.Location = new System.Drawing.Point(165, 21);
             this.btnBarre.Name = "btnBarre";
-            this.btnBarre.Size = new System.Drawing.Size(172, 35);
+            this.btnBarre.Size = new System.Drawing.Size(115, 23);
             this.btnBarre.TabIndex = 2;
             this.btnBarre.Text = "Grafico a BARRE";
             this.btnBarre.UseVisualStyleBackColor = true;
@@ -141,31 +147,28 @@
             // 
             this.cmbTorta.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbTorta.FormattingEnabled = true;
-            this.cmbTorta.Location = new System.Drawing.Point(428, 34);
-            this.cmbTorta.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.cmbTorta.Location = new System.Drawing.Point(285, 22);
             this.cmbTorta.Name = "cmbTorta";
-            this.cmbTorta.Size = new System.Drawing.Size(193, 28);
+            this.cmbTorta.Size = new System.Drawing.Size(130, 21);
             this.cmbTorta.TabIndex = 1;
             // 
             // cmbBarre
             // 
             this.cmbBarre.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbBarre.FormattingEnabled = true;
-            this.cmbBarre.Location = new System.Drawing.Point(26, 34);
-            this.cmbBarre.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
+            this.cmbBarre.Location = new System.Drawing.Point(17, 22);
             this.cmbBarre.Name = "cmbBarre";
-            this.cmbBarre.Size = new System.Drawing.Size(211, 28);
+            this.cmbBarre.Size = new System.Drawing.Size(142, 21);
             this.cmbBarre.TabIndex = 0;
             // 
             // Form1
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1180, 692);
+            this.ClientSize = new System.Drawing.Size(856, 450);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.groupBox1);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
-            this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "Form1";
             this.Text = "Esercizio 3 - CHART";
             this.Load += new System.EventHandler(this.Form1_Load);
@@ -188,6 +191,7 @@
         private System.Windows.Forms.ComboBox cmbTorta;
         private System.Windows.Forms.ComboBox cmbBarre;
         private System.Windows.Forms.CheckBox chk3D;
+        private System.Windows.Forms.Button btnEsporta;
     }
 }
 
